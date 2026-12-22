@@ -92,7 +92,7 @@
     #envelope-screen {
       position: relative;
       z-index: 4;
-      min-height: calc(100vh - 96px);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -645,7 +645,7 @@
       position: relative;
       z-index: 2;
       display: none;
-      padding: 36px 14px 36px;
+      padding: 36px 14px 96px;
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -949,189 +949,6 @@
       pointer-events: none;
     }
 
-    /* ===== DANH BẠ SỐ ĐIỆN THOẠI LỚP 12A ===== */
-    .directory-card {
-      margin-top: 28px;
-      position: relative;
-      background-color: var(--paper-light);
-      background-image:
-        radial-gradient(ellipse at top left, rgba(255, 251, 240, 0.85), transparent 55%),
-        linear-gradient(180deg, var(--paper-light) 0%, var(--paper-mid) 100%);
-      padding: 28px 20px 26px;
-      border-radius: 6px;
-      border: 1px solid #cfb082;
-      box-shadow:
-        inset 0 0 36px rgba(145, 98, 46, 0.16),
-        0 14px 32px rgba(66, 42, 18, 0.16);
-    }
-
-    .directory-card::after {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(154, 111, 62, 0.28);
-      border-radius: 3px;
-      pointer-events: none;
-    }
-
-    .directory-inner {
-      position: relative;
-      z-index: 2;
-    }
-
-    .directory-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .directory-title {
-      margin: 0 0 4px;
-      font-family: "Playfair Display", "Times New Roman", serif;
-      font-size: clamp(1.22rem, 3.5vw, 1.5rem);
-      color: var(--ink-heading);
-    }
-
-    .directory-sub {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      font-style: italic;
-      color: var(--ink-soft);
-    }
-
-    .directory-search-wrap {
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
-    .directory-search {
-      width: 100%;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(154, 102, 54, 0.45);
-      background: rgba(255, 250, 240, 0.9);
-      color: var(--ink-main);
-      font-family: "Lora", "Times New Roman", serif;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .directory-search:focus {
-      border-color: var(--ink-heading);
-      box-shadow: 0 0 0 3px rgba(123, 53, 35, 0.12);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 8px;
-      background: rgba(255, 250, 240, 0.72);
-      border: 1px solid rgba(168, 118, 66, 0.28);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-    }
-
-    .contact-item:hover {
-      background: rgba(255, 252, 245, 0.96);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(84, 52, 22, 0.08);
-    }
-
-    .contact-item.is-teacher {
-      background: rgba(255, 244, 218, 0.85);
-      border-color: rgba(186, 124, 58, 0.5);
-    }
-
-    .contact-info {
-      min-width: 0;
-    }
-
-    .contact-name-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .contact-name {
-      font-weight: 600;
-      font-size: 0.96rem;
-      color: var(--ink-main);
-    }
-
-    .contact-role {
-      font-size: 0.7rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(123, 53, 35, 0.12);
-      color: var(--ink-heading);
-      font-weight: 600;
-    }
-
-    .contact-phone {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.4px;
-      margin-top: 2px;
-    }
-
-    .contact-phone.empty {
-      font-style: italic;
-      opacity: 0.7;
-    }
-
-    .contact-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(145, 88, 48, 0.4);
-      background: rgba(252, 244, 226, 0.9);
-      color: var(--ink-heading);
-      font-family: "Lora", "Times New Roman", serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .contact-btn:hover {
-      background: #8e3c27;
-      border-color: #8e3c27;
-      color: #fff8ee;
-    }
-
-    .contact-btn.copied {
-      background: #4e6e48;
-      border-color: #4e6e48;
-      color: #fffdf7;
-    }
-
-    .contact-empty-msg {
-      text-align: center;
-      font-style: italic;
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      padding: 14px 0 4px;
-    }
-
     .letter-actions {
       display: flex;
       justify-content: center;
@@ -1160,53 +977,19 @@
       transform: translateY(-2px);
     }
 
-    /* ===== PRODUCER TAG CHÂN TRANG ===== */
-    .producer-footer {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      padding: 18px 16px 34px;
-    }
-
+    /* ===== PRODUCER TAG GÓC DƯỚI TRÁI ===== */
     .producer-tag {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 12px 26px;
-      border-radius: 14px;
-      background: rgba(252, 244, 226, 0.78);
-      border: 1px solid rgba(156, 108, 56, 0.38);
-      box-shadow: 0 6px 18px rgba(72, 44, 18, 0.1);
-      backdrop-filter: blur(4px);
-    }
-
-    .producer-kicker {
-      font-size: 0.68rem;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
-
-    .producer-name {
-      font-family: "Playfair Display", "Times New Roman", serif;
-      font-size: 1.06rem;
-      font-weight: 700;
-      font-style: italic;
-      color: var(--ink-heading);
-      text-decoration: none;
-      letter-spacing: 0.3px;
-    }
-
-    a.producer-name:hover {
-      text-decoration: underline;
-    }
-
-    .producer-meta {
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-      opacity: 0.88;
+      position: fixed;
+      left: 14px;
+      bottom: 12px;
+      z-index: 25;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      color: #000000;
+      opacity: 0.34;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     /* ===== THANH CÔNG CỤ NỔI GÓC DƯỚI PHẢI ===== */
@@ -1312,7 +1095,7 @@
       to { transform: rotate(0deg); }
     }
 
-    /* ===== CỬA SỔ POPUP (TÌM TÊN & STORY CARD) ===== */
+    /* ===== CỬA SỔ POPUP (TÌM TÊN, DANH BẠ & STORY CARD) ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1374,6 +1157,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .modal-x:hover {
@@ -1413,6 +1197,134 @@
       border-color: #8e3c27;
       color: #fff8ee;
       transform: translateY(-1px);
+    }
+
+    /* ===== NỘI DUNG POPUP DANH BẠ ===== */
+    .directory-search {
+      width: 100%;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 102, 54, 0.45);
+      background: rgba(255, 250, 240, 0.9);
+      color: var(--ink-main);
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .directory-search:focus {
+      border-color: var(--ink-heading);
+      box-shadow: 0 0 0 3px rgba(123, 53, 35, 0.12);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(255, 250, 240, 0.78);
+      border: 1px solid rgba(168, 118, 66, 0.3);
+      transition: background 0.18s ease;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 252, 245, 0.96);
+    }
+
+    .contact-item.is-teacher {
+      background: rgba(255, 243, 214, 0.9);
+      border-color: rgba(186, 124, 58, 0.55);
+    }
+
+    .contact-info {
+      min-width: 0;
+    }
+
+    .contact-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .contact-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    .contact-role {
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(123, 53, 35, 0.12);
+      color: var(--ink-heading);
+      font-weight: 600;
+    }
+
+    .contact-phone {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.35px;
+      margin-top: 2px;
+    }
+
+    .contact-phone.empty {
+      font-style: italic;
+      opacity: 0.68;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(145, 88, 48, 0.42);
+      background: rgba(252, 244, 226, 0.92);
+      color: var(--ink-heading);
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .contact-btn:hover {
+      background: #8e3c27;
+      border-color: #8e3c27;
+      color: #fff8ee;
+    }
+
+    .contact-btn.copied {
+      background: #4e6e48;
+      border-color: #4e6e48;
+      color: #fffdf7;
+    }
+
+    .contact-empty-msg {
+      text-align: center;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      padding: 14px 0 4px;
     }
 
     .story-preview-wrap {
@@ -1511,15 +1423,9 @@
     @media (min-width: 640px) {
       body { font-size: 17.5px; }
       .vintage-paper { padding: 54px 56px 58px; }
-      .directory-card { padding: 34px 36px 32px; }
-      .contact-grid { grid-template-columns: repeat(2, 1fr); }
       .postmark { top: 24px; right: 26px; width: 84px; height: 84px; }
       .washi-left { left: -18px; width: 112px; }
       .washi-right { right: -18px; width: 112px; }
-    }
-
-    @media (max-width: 639px) {
-      .producer-footer { padding-bottom: 86px; }
     }
 
     @media (max-width: 480px) {
@@ -1527,6 +1433,7 @@
       .postmark span { font-size: 0.78rem; }
       .floating-sticker { opacity: 0.42; transform: scale(0.8); }
       .floating-dock { right: 12px; bottom: 14px; }
+      .producer-tag { left: 10px; bottom: 10px; font-size: 0.72rem; }
       .env-back-face { padding: 12px 14px; }
       .back-postage { width: 48px; height: 56px; }
       .back-postmark-ring { width: 44px; height: 44px; right: 44px; }
@@ -1875,27 +1782,6 @@
         </div>
       </article>
 
-      <!-- DANH BẠ LỚP 12A -->
-      <section class="directory-card" id="class-directory" aria-label="Danh bạ số điện thoại lớp 12A">
-        <div class="directory-inner">
-          <div class="directory-header">
-            <h2 class="directory-title">✦ Danh bạ kết nối 12A ✦</h2>
-            <p class="directory-sub">Lưu lại số của nhau, để mai này đi xa vẫn dễ dàng gọi nhau về</p>
-            <div class="directory-search-wrap">
-              <input
-                type="search"
-                id="contact-search-input"
-                class="directory-search"
-                placeholder="Tìm tên thành viên..."
-                aria-label="Tìm tên thành viên trong danh bạ"
-              />
-            </div>
-          </div>
-
-          <div class="contact-grid" id="contact-grid"></div>
-        </div>
-      </section>
-
       <div class="letter-actions">
         <button class="close-btn" id="close-letter-btn" type="button">
           <span>↩</span>
@@ -1905,18 +1791,15 @@
     </div>
   </main>
 
-  <!-- PRODUCER TAG CHÂN TRANG -->
-  <footer class="producer-footer" aria-label="Thông tin người thực hiện">
-    <div class="producer-tag">
-      <span class="producer-kicker">✦ Produced &amp; Crafted by ✦</span>
-      <!-- Nếu muốn gắn link Facebook / TikTok, thay thẻ <span> bằng: <a class="producer-name" href="LINK_CUA_BAN" target="_blank" rel="noopener noreferrer">Trần Trung Dũng</a> -->
-      <span class="producer-name">Trần Trung Dũng</span>
-      <span class="producer-meta">Lưu bút thanh xuân • 12A K31 NBK</span>
-    </div>
-  </footer>
+  <!-- PRODUCER TAG GÓC DƯỚI TRÁI -->
+  <div class="producer-tag">@TranTrungDung</div>
 
-  <!-- THANH CÔNG CỤ NỔI (TÌM TÊN + ĐĨA NHẠC XOAY) -->
+  <!-- THANH CÔNG CỤ NỔI (DANH BẠ + TÌM TÊN + ĐĨA NHẠC XOAY) -->
   <div class="floating-dock">
+    <button class="dock-finder-btn" id="dock-directory-btn" type="button" aria-label="Mở danh bạ lớp 12A">
+      <span>☎</span>
+      <span>Danh bạ 12A</span>
+    </button>
     <button class="dock-finder-btn" id="dock-finder-btn" type="button" aria-label="Tìm tên bạn trong lớp">
       <span>✦</span>
       <span>Tìm tên bạn</span>
@@ -1942,7 +1825,27 @@
     </div>
   </div>
 
-  <!-- POPUP 2: XEM TRƯỚC & TẢI THẺ LƯU BÚT (STORY CARD) -->
+  <!-- POPUP 2: DANH BẠ SỐ ĐIỆN THOẠI LỚP 12A -->
+  <div class="modal-backdrop" id="directory-modal" role="dialog" aria-modal="true" aria-labelledby="directory-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="directory-title">Danh bạ lớp 12A</h3>
+        <button class="modal-x" id="directory-close-btn" type="button" aria-label="Đóng">×</button>
+      </div>
+
+      <input
+        type="search"
+        id="contact-search-input"
+        class="directory-search"
+        placeholder="Tìm tên thành viên..."
+        aria-label="Tìm tên thành viên trong danh bạ"
+      />
+
+      <div class="contact-list" id="contact-list"></div>
+    </div>
+  </div>
+
+  <!-- POPUP 3: XEM TRƯỚC & TẢI THẺ LƯU BÚT (STORY CARD) -->
   <div class="modal-backdrop" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -1975,6 +1878,7 @@
       const openBtn = document.getElementById("open-letter-btn");
       const flipBtn = document.getElementById("flip-envelope-btn");
       const closeBtn = document.getElementById("close-letter-btn");
+      const dockDirectoryBtn = document.getElementById("dock-directory-btn");
       const dockFinderBtn = document.getElementById("dock-finder-btn");
       const headerFinderBtn = document.getElementById("header-finder-btn");
       const musicToggleBtn = document.getElementById("music-toggle-btn");
@@ -1985,6 +1889,11 @@
       const finderCloseBtn = document.getElementById("finder-close-btn");
       const girlsNameGrid = document.getElementById("girls-name-grid");
       const boysNameGrid = document.getElementById("boys-name-grid");
+
+      const directoryModal = document.getElementById("directory-modal");
+      const directoryCloseBtn = document.getElementById("directory-close-btn");
+      const contactListEl = document.getElementById("contact-list");
+      const contactSearchInput = document.getElementById("contact-search-input");
 
       const storyModal = document.getElementById("story-modal");
       const storyCloseBtn = document.getElementById("story-close-btn");
@@ -2467,6 +2376,7 @@
           setTimeout(() => {
             envelopeScreen.classList.add("hidden");
             letterScreen.classList.add("visible");
+            dockDirectoryBtn.classList.add("visible");
             dockFinderBtn.classList.add("visible");
             window.scrollTo({ top: 0, behavior: "instant" });
             requestAnimationFrame(() => {
@@ -2484,6 +2394,7 @@
         isAnimating = true;
 
         letterScreen.classList.remove("show-anim");
+        dockDirectoryBtn.classList.remove("visible");
         dockFinderBtn.classList.remove("visible");
         setTimeout(() => {
           letterScreen.classList.remove("visible");
@@ -2581,12 +2492,28 @@
       dockFinderBtn.addEventListener("click", () => openModal(finderModal));
       headerFinderBtn.addEventListener("click", () => openModal(finderModal));
       finderCloseBtn.addEventListener("click", () => closeModal(finderModal));
+
+      dockDirectoryBtn.addEventListener("click", () => {
+        contactSearchInput.value = "";
+        renderContacts("");
+        openModal(directoryModal);
+      });
+      directoryCloseBtn.addEventListener("click", () => closeModal(directoryModal));
+
       storyCloseBtn.addEventListener("click", () => closeModal(storyModal));
 
-      [finderModal, storyModal].forEach((modal) => {
+      [finderModal, directoryModal, storyModal].forEach((modal) => {
         modal.addEventListener("click", (e) => {
           if (e.target === modal) closeModal(modal);
         });
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          [finderModal, directoryModal, storyModal].forEach((modal) => {
+            if (modal.classList.contains("open")) closeModal(modal);
+          });
+        }
       });
 
       /* ===== 7. XUẤT THẺ LƯU BÚT CÁ NHÂN (STORY CARD 1080x1920) ===== */
@@ -2840,7 +2767,7 @@
         { name: "Ngọc Anh", role: "12A", phone: "" },
         { name: "Minh Điển", role: "12A", phone: "" },
         { name: "Khắc Thành", role: "12A", phone: "" },
-        { name: "Trần Dũng", role: "12A", phone: "" },
+        { name: "Trần Dũng", role: "12A", phone: "0982922369" },
         { name: "Bùi Dũng", role: "12A", phone: "" },
         { name: "Đăng Duy", role: "12A", phone: "" },
         { name: "Thanh Phong", role: "12A", phone: "" },
@@ -2850,9 +2777,6 @@
         { name: "Ngô Mạnh", role: "12A", phone: "" },
         { name: "Tùng Lâm", role: "12A", phone: "" }
       ];
-
-      const contactGrid = document.getElementById("contact-grid");
-      const contactSearchInput = document.getElementById("contact-search-input");
 
       function normalizeVN(str) {
         return str
@@ -2888,8 +2812,8 @@
       }
 
       function renderContacts(keyword = "") {
-        if (!contactGrid) return;
-        contactGrid.innerHTML = "";
+        if (!contactListEl) return;
+        contactListEl.innerHTML = "";
 
         const key = normalizeVN(keyword.trim());
         const filtered = classContacts.filter((item) => {
@@ -2904,9 +2828,8 @@
         if (filtered.length === 0) {
           const empty = document.createElement("div");
           empty.className = "contact-empty-msg";
-          empty.style.gridColumn = "1 / -1";
           empty.textContent = "Không tìm thấy thành viên phù hợp.";
-          contactGrid.appendChild(empty);
+          contactListEl.appendChild(empty);
           return;
         }
 
@@ -2961,7 +2884,7 @@
             card.appendChild(actions);
           }
 
-          contactGrid.appendChild(card);
+          contactListEl.appendChild(card);
         });
       }
 
