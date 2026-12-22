@@ -958,8 +958,8 @@
     .close-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
+      justify-content: center;
+      padding: 10px 24px;
       border-radius: 999px;
       border: 1px solid rgba(138, 86, 46, 0.45);
       background: rgba(252, 244, 226, 0.88);
@@ -1004,8 +1004,71 @@
       gap: 10px;
     }
 
-    .dock-finder-btn {
+    .dock-menu-wrap {
+      position: relative;
       display: none;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .dock-menu-wrap.visible {
+      display: flex;
+    }
+
+    .dock-menu-panel {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 176px;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(154, 96, 52, 0.45);
+      background: rgba(252, 244, 226, 0.97);
+      box-shadow: 0 12px 28px rgba(58, 34, 12, 0.24);
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .dock-menu-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .dock-menu-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 96, 52, 0.42);
+      background: rgba(255, 250, 240, 0.92);
+      color: var(--ink-heading);
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(68, 40, 14, 0.08);
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .dock-menu-item:hover {
+      background: #8e3c27;
+      border-color: #8e3c27;
+      color: #fff8ee;
+      transform: translateY(-1px);
+    }
+
+    .dock-finder-btn {
+      display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 10px 16px;
@@ -1018,16 +1081,18 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(68, 40, 14, 0.22);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .dock-finder-btn.visible {
-      display: inline-flex;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .dock-finder-btn:hover {
       background: #fffaf0;
       transform: translateY(-2px);
+    }
+
+    .dock-finder-btn.is-open {
+      background: #8e3c27;
+      border-color: #8e3c27;
+      color: #fff8ee;
     }
 
     .music-disc-btn {
@@ -1783,10 +1848,7 @@
       </article>
 
       <div class="letter-actions">
-        <button class="close-btn" id="close-letter-btn" type="button">
-          <span>↩</span>
-          <span>Gấp lại phong bì</span>
-        </button>
+        <button class="close-btn" id="close-letter-btn" type="button">Gấp lại phong bì</button>
       </div>
     </div>
   </main>
@@ -1794,16 +1856,33 @@
   <!-- PRODUCER TAG GÓC DƯỚI TRÁI -->
   <div class="producer-tag">@TranTrungDung</div>
 
-  <!-- THANH CÔNG CỤ NỔI (DANH BẠ + TÌM TÊN + ĐĨA NHẠC XOAY) -->
+  <!-- THANH CÔNG CỤ NỔI (MENU GỘP + ĐĨA NHẠC XOAY) -->
   <div class="floating-dock">
-    <button class="dock-finder-btn" id="dock-directory-btn" type="button" aria-label="Mở danh bạ lớp 12A">
-      <span>☎</span>
-      <span>Danh bạ 12A</span>
-    </button>
-    <button class="dock-finder-btn" id="dock-finder-btn" type="button" aria-label="Tìm tên bạn trong lớp">
-      <span>✦</span>
-      <span>Tìm tên bạn</span>
-    </button>
+    <div class="dock-menu-wrap" id="dock-menu-wrap">
+      <div class="dock-menu-panel" id="dock-menu-panel" role="menu" aria-hidden="true">
+        <button class="dock-menu-item" id="dock-directory-btn" type="button" role="menuitem" aria-label="Mở danh bạ lớp 12A">
+          <span>☎</span>
+          <span>Danh bạ 12A</span>
+        </button>
+        <button class="dock-menu-item" id="dock-finder-btn" type="button" role="menuitem" aria-label="Tìm tên bạn trong lớp">
+          <span>✦</span>
+          <span>Tìm tên bạn</span>
+        </button>
+      </div>
+      <button
+        class="dock-finder-btn"
+        id="dock-menu-toggle"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="dock-menu-panel"
+        aria-label="Mở menu tiện ích"
+      >
+        <span id="dock-menu-icon">☰</span>
+        <span>Menu</span>
+      </button>
+    </div>
+
     <button class="music-disc-btn" id="music-toggle-btn" type="button" title="Bật / Tắt nhạc nền" aria-label="Bật hoặc tắt nhạc nền">
       <span class="music-status-icon" id="music-status-icon">♪</span>
     </button>
@@ -1878,6 +1957,10 @@
       const openBtn = document.getElementById("open-letter-btn");
       const flipBtn = document.getElementById("flip-envelope-btn");
       const closeBtn = document.getElementById("close-letter-btn");
+      const dockMenuWrap = document.getElementById("dock-menu-wrap");
+      const dockMenuPanel = document.getElementById("dock-menu-panel");
+      const dockMenuToggle = document.getElementById("dock-menu-toggle");
+      const dockMenuIcon = document.getElementById("dock-menu-icon");
       const dockDirectoryBtn = document.getElementById("dock-directory-btn");
       const dockFinderBtn = document.getElementById("dock-finder-btn");
       const headerFinderBtn = document.getElementById("header-finder-btn");
@@ -1905,6 +1988,26 @@
       let currentStoryDataUrl = "";
       let currentStoryFilename = "luubut-12a.png";
       let currentStoryParagraph = "";
+
+      function setDockMenuOpen(isOpen) {
+        dockMenuPanel.classList.toggle("open", isOpen);
+        dockMenuPanel.setAttribute("aria-hidden", String(!isOpen));
+        dockMenuToggle.classList.toggle("is-open", isOpen);
+        dockMenuToggle.setAttribute("aria-expanded", String(isOpen));
+        dockMenuIcon.textContent = isOpen ? "×" : "☰";
+      }
+
+      dockMenuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dockMenuPanel.classList.contains("open");
+        setDockMenuOpen(willOpen);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (dockMenuPanel.classList.contains("open") && !dockMenuWrap.contains(e.target)) {
+          setDockMenuOpen(false);
+        }
+      });
 
       /* ===== 1. NGÔI SAO LẤP LÁNH NỀN ===== */
       const starPositions = [
@@ -2376,8 +2479,7 @@
           setTimeout(() => {
             envelopeScreen.classList.add("hidden");
             letterScreen.classList.add("visible");
-            dockDirectoryBtn.classList.add("visible");
-            dockFinderBtn.classList.add("visible");
+            dockMenuWrap.classList.add("visible");
             window.scrollTo({ top: 0, behavior: "instant" });
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
@@ -2393,9 +2495,9 @@
         if (isAnimating) return;
         isAnimating = true;
 
+        setDockMenuOpen(false);
         letterScreen.classList.remove("show-anim");
-        dockDirectoryBtn.classList.remove("visible");
-        dockFinderBtn.classList.remove("visible");
+        dockMenuWrap.classList.remove("visible");
         setTimeout(() => {
           letterScreen.classList.remove("visible");
           envelopeWrap.classList.remove("is-opening");
@@ -2489,11 +2591,15 @@
         document.body.style.overflow = "";
       }
 
-      dockFinderBtn.addEventListener("click", () => openModal(finderModal));
+      dockFinderBtn.addEventListener("click", () => {
+        setDockMenuOpen(false);
+        openModal(finderModal);
+      });
       headerFinderBtn.addEventListener("click", () => openModal(finderModal));
       finderCloseBtn.addEventListener("click", () => closeModal(finderModal));
 
       dockDirectoryBtn.addEventListener("click", () => {
+        setDockMenuOpen(false);
         contactSearchInput.value = "";
         renderContacts("");
         openModal(directoryModal);
@@ -2510,6 +2616,7 @@
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+          setDockMenuOpen(false);
           [finderModal, directoryModal, storyModal].forEach((modal) => {
             if (modal.classList.contains("open")) closeModal(modal);
           });
@@ -2767,7 +2874,7 @@
         { name: "Ngọc Anh", role: "12A", phone: "" },
         { name: "Minh Điển", role: "12A", phone: "" },
         { name: "Khắc Thành", role: "12A", phone: "" },
-        { name: "Trần Dũng", role: "12A", phone: "0982922369" },
+        { name: "Trần Dũng", role: "12A", phone: "" },
         { name: "Bùi Dũng", role: "12A", phone: "" },
         { name: "Đăng Duy", role: "12A", phone: "" },
         { name: "Thanh Phong", role: "12A", phone: "" },
