@@ -2607,6 +2607,200 @@
       100% { transform: translate(-50%, calc(-50% + 14px)) scale(0.15); opacity: 0; }
     }
 
+
+    /* ===== CHẾ ĐỘ KHÓA MẬT KHẨU & LÀM MỜ NỘI DUNG THƯ ===== */
+    .letter-lock-stage {
+      position: relative;
+      min-height: 430px;
+      max-height: 540px;
+      overflow: hidden;
+    }
+
+    .letter-lock-stage.is-unlocking {
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .letter-blurred-preview {
+      filter: blur(8.5px);
+      -webkit-filter: blur(8.5px);
+      opacity: 0.62;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      padding: 6px 2px 14px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .lock-overlay-card {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(410px, 94%);
+      padding: 26px 22px 24px;
+      border-radius: 16px;
+      background: var(--surface-pill);
+      border: 1.5px solid var(--paper-border);
+      box-shadow:
+        0 20px 46px rgba(42, 22, 8, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      z-index: 6;
+    }
+
+    .lock-overlay-card.is-shaking {
+      animation: lockShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      20% { transform: translate(calc(-50% - 9px), -50%); }
+      40% { transform: translate(calc(-50% + 9px), -50%); }
+      60% { transform: translate(calc(-50% - 6px), -50%); }
+      80% { transform: translate(calc(-50% + 6px), -50%); }
+    }
+
+    .lock-emblem {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      color: #fff8ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px var(--btn-shadow), inset 0 1px 2px rgba(255, 240, 220, 0.4);
+    }
+
+    .lock-card-title {
+      margin: 0 0 6px;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 1.24rem;
+      color: var(--ink-heading);
+      line-height: 1.3;
+    }
+
+    .lock-card-sub {
+      margin: 0 0 18px !important;
+      text-align: center !important;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lock-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 44px 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-card-soft);
+      color: var(--ink-main);
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lock-input:focus {
+      border-color: var(--ink-heading);
+      box-shadow: 0 0 0 3px var(--glow-bg);
+    }
+
+    .lock-eye-btn {
+      position: absolute;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.78;
+      transition: opacity 0.16s ease, background 0.16s ease;
+    }
+
+    .lock-eye-btn:hover {
+      opacity: 1;
+      background: rgba(128, 96, 64, 0.12);
+    }
+
+    .lock-error-msg {
+      min-height: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b8322a;
+      text-align: center;
+    }
+
+    body.theme-candle .lock-error-msg {
+      color: #ff8c7a;
+    }
+
+    .lock-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      color: #fff8ee;
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--btn-shadow);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .lock-submit-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .lock-submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .letter-real-body {
+      transition: filter 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .letter-real-body.just-unlocked {
+      filter: blur(10px);
+      opacity: 0.25;
+    }
+
+    .header-finder-btn.is-locked-hidden {
+      display: none;
+    }
+
     .spark-burst {
       position: fixed;
       pointer-events: none;
@@ -2895,217 +3089,72 @@
             </div>
             <h1>GỬI CÁC CON 12A YÊU THƯƠNG CỦA CÔ!</h1>
             <p class="author">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</p>
-            <button class="header-finder-btn" id="header-finder-btn" type="button">
+            <button class="header-finder-btn is-locked-hidden" id="header-finder-btn" type="button">
               <span>✦</span>
               <span>Tìm tên bạn trong thư (19 thành viên)</span>
             </button>
           </header>
 
-          <p class="drop-cap reveal-item">Mới ngày nào cô còn háo hức, hồi hộp đón chờ từng gương mặt mới, vậy mà giờ đây cô đã ngồi viết những dòng lưu bút để gửi đến các con trước khi chúng ta nói lời chia tay. Cô vẫn nhớ buổi đầu tiên gặp các con, những gương mặt còn chút bỡ ngỡ, những ánh mắt vừa lạ vừa quen… Vậy mà ba năm thanh xuân dưới mái trường đã trôi qua nhanh như một cơn gió. Chỉ còn vài tháng nữa thôi, các con sẽ khép lại hành trình 12 năm đèn sách để mở ra một cánh cửa mới, một chân trời mới với biết bao ước mơ và hy vọng.</p>
 
-          <p class="reveal-item">Khi ngồi viết những dòng này, biết bao kỷ niệm lại ùa về trong cô. Cô nhớ cảm giác lần đầu tiên gặp các con, dù đã chủ nhiệm nhiều khóa học sinh và có hơn 20 năm đứng trên bục giảng, cô vẫn thấy hồi hộp như lần đầu tiên được làm giáo viên chủ nhiệm. Bởi mỗi khóa học sinh đến với cô đều là một hành trình mới, mang theo những câu chuyện, những niềm vui và những tình cảm rất riêng.</p>
+          <div class="letter-lock-stage" id="letter-lock-stage">
+            <div class="letter-blurred-preview" id="letter-blurred-preview" aria-hidden="true">
+              <p class="drop-cap">Những dòng lưu bút thanh xuân mười tám tuổi được cô giáo chủ nhiệm viết bằng tất cả tình yêu thương dành cho mười chín người con lớp 12A dưới mái trường mến yêu. Ba năm trôi qua thật nhanh như một cơn gió mùa hạ, mang theo biết bao kỷ niệm khó quên của một thời áo trắng.</p>
+              <p>Từng gương mặt thân thương, từng ánh mắt bỡ ngỡ buổi đầu tiên gặp mặt cho đến những buổi sinh hoạt ngoại khóa, những chuyến trại đông trại hè ấm áp bên ánh lửa nhỏ và tiếng cười giòn tan sân trường đều được gói ghém trọn vẹn trong lá thư này.</p>
+              <p>Mỗi thành viên của đại gia đình 12A đều có một đoạn lời nhắn riêng đầy tự hào và gửi gắm từ cô giáo chủ nhiệm, như một món quà tinh thần mang theo trên hành trình trưởng thành phía trước.</p>
+              <p>Chúc mười chín người con luôn vững vàng, bản lĩnh, giữ trọn sự tử tế và trái tim ấm áp để tự tin chạm tới những ước mơ rực rỡ nhất của tuổi thanh xuân.</p>
+              <blockquote>
+                “Một phần ký ức đẹp đẽ nhất<br />
+                của thanh xuân tuổi 18 — 12A K31 NBK.”
+              </blockquote>
+              <p>Dù mai này mỗi người một phương trời mới, một góc nhỏ trong tim vẫn mãi dành cho lớp 12A thân yêu và cô giáo chủ nhiệm đáng kính của chúng mình.</p>
+            </div>
 
-          <p class="reveal-item">Cô nhớ những lần các con bí mật tổ chức sinh nhật, dành cho cô thật nhiều bất ngờ và hạnh phúc. Cô nhớ những dịp Boys’ Day, 8/3, 20/10 được các con chuẩn bị thật chu đáo và ấm áp. Có lẽ chính từ những điều giản dị ấy mà các con ngày càng hiểu nhau, yêu thương và gắn bó với nhau hơn.</p>
+            <div class="lock-overlay-card" id="lock-overlay-card" role="region" aria-labelledby="lock-card-title">
+              <div class="lock-emblem" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="10" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <h2 class="lock-card-title" id="lock-card-title">Nội dung thư đang được khóa</h2>
+              <p class="lock-card-sub">Nhập mật khẩu riêng của lớp 12A để làm rõ và đọc toàn bộ lá thư của cô Hiền</p>
 
-          <p class="reveal-item">Rồi những kỷ niệm của các chuyến trại đông, trại hè, những củ khoai, bắp ngô được nướng bên đống lửa nhỏ; những trận bóng hồi hộp đến nghẹt thở, có những niềm vui vỡ òa nhưng cũng có không ít tiếc nuối… Từ những buổi sinh hoạt ngoại khóa dưới cờ, những buổi họp phụ huynh đến những bài tập dự án, cô được nhìn thấy các con ngày một tự tin, bản lĩnh và trưởng thành hơn. Cô tin rằng những kỹ năng, những trải nghiệm và những bài học mà các con tích lũy được trong những năm tháng ấy sẽ là hành trang quý giá giúp các con vững bước trên đường đời.</p>
+              <form class="lock-form" id="lock-form" autocomplete="off">
+                <div class="lock-input-wrap">
+                  <input
+                    type="password"
+                    id="lock-password-input"
+                    class="lock-input"
+                    placeholder="Nhập mật khẩu lớp 12A..."
+                    autocomplete="off"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    spellcheck="false"
+                    aria-label="Mật khẩu mở thư"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="lock-eye-btn"
+                    id="lock-eye-btn"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                    title="Hiện / Ẩn mật khẩu"
+                  >👁</button>
+                </div>
 
-          <p class="reveal-item">Mười chín gương mặt thân thương, mười chín cá tính riêng biệt, mỗi con đều để lại trong cô những ấn tượng và tình cảm thật đặc biệt. Sau này, chắc cô sẽ nhớ các con nhiều lắm!</p>
+                <div class="lock-error-msg" id="lock-error-msg" role="alert" aria-live="polite"></div>
 
-          <div class="member-block reveal-item" id="member-5-co-gai" data-member-name="5 cô gái 12A" data-is-girls="true">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">5 cô gái 12A</span></div>
-            <p>Cô sẽ nhớ năm cô con gái hiền lành, ngoan ngoãn và đáng yêu của lớp mình: Ngân Hà, Anh Thư, Quỳnh Chi, Mai Chi, Phương Linh. Đi đâu cô cũng tự hào khoe rằng lớp 12A của cô có năm cô con gái vừa ngoan, vừa dễ thương, vừa đáng mến. Thật may mắn và tự hào khi cô có được 5 cô gái xinh đẹp và đáng yêu đến vậy.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
+                <button type="submit" class="lock-submit-btn" id="lock-submit-btn">
+                  <span>🔓</span>
+                  <span>Mở khóa lá thư</span>
+                </button>
+              </form>
             </div>
           </div>
 
-          <div class="member-block reveal-item" id="member-quang-hung" data-member-name="Quang Hưng">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Quang Hưng</span></div>
-            <p>Cô sẽ nhớ Quang Hưng – cậu lớp trưởng trách nhiệm, điềm đạm và khéo léo. Con có những kỹ năng mềm rất tốt, đặc biệt là khả năng dẫn chương trình vô cùng chuyên nghiệp. Cô tin rằng sự tự tin, tinh thần trách nhiệm và khả năng kết nối mọi người sẽ giúp con tiến xa trên con đường phía trước.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
+          <div class="letter-real-body" id="letter-real-body" hidden></div>
 
-          <div class="member-block reveal-item" id="member-le-huy" data-member-name="Lê Huy">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Lê Huy</span></div>
-            <p>Lê Huy – chàng trai thông minh với khả năng sáng tạo và làm video rất ấn tượng. Mỗi lần xem những video sự kiện do con thực hiện, cô cứ ngỡ đó là sản phẩm của bộ phận truyền thông nhà trường. Hãy tiếp tục nuôi dưỡng và phát huy thế mạnh của mình, con nhé!</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-ngoc-anh" data-member-name="Ngọc Anh">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Ngọc Anh</span></div>
-            <p>Ngọc Anh – chàng trai có làn da trắng như trứng gà bóc, rất đẹp trai, tình cảm và dễ mến. Cô mong con sẽ luôn giữ được sự ấm áp và nét đáng yêu ấy trong suốt hành trình trưởng thành của mình.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-minh-dien" data-member-name="Minh Điển">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Minh Điển</span></div>
-            <p>Minh Điển – chàng trai thông minh, học giỏi Hóa và tiếng Anh, có chút bí ẩn và đặc biệt thích thưởng trà như một ông cụ non. Chính những nét tính cách rất riêng ấy khiến con trở nên thật đặc biệt trong mắt cô.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-khac-thanh" data-member-name="Khắc Thành">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Khắc Thành</span></div>
-            <p>Khắc Thành – chàng trai vô cùng uy tín và trách nhiệm. Cô rất trân trọng phẩm chất ấy ở con. Hãy luôn giữ gìn sự đáng tin cậy của mình, bởi đó là một trong những phẩm chất quý giá giúp con nhận được sự yêu mến và tin tưởng của mọi người.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-tran-dung" data-member-name="Trần Dũng">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Trần Dũng</span></div>
-            <p>Trần Dũng – chàng trai mà dường như mỗi ngày lại có thêm một điều mới để khám phá, rất thông minh nhưng cũng vô cùng nghịch ngợm. Cô nhìn thấy ở con một bản lĩnh không hề nhỏ, một sự quyết tâm theo đuổi đến cùng những điều mình muốn làm. Hãy đặt sự quyết tâm ấy vào những mục tiêu tốt đẹp để biến nó thành sức mạnh giúp con chạm tới thành công nhé!</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-bui-dung" data-member-name="Bùi Dũng">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Bùi Dũng</span></div>
-            <p>Bùi Dũng – chàng trai có duyên ngầm và rất ga lăng với các bạn nữ. Cô thực sự vui khi chứng kiến sự tiến bộ vượt bậc của con trong năm lớp 12. Hãy tiếp tục kiên trì, nỗ lực và tin tưởng vào bản thân để từng bước biến những ước mơ của mình thành hiện thực, con nhé!</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-dang-duy" data-member-name="Đăng Duy">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Đăng Duy</span></div>
-            <p>Đăng Duy – chàng trai thông minh, luôn thích tìm tòi và khám phá những điều mới mẻ. Cô rất vui và tự hào khi nhìn thấy sự tiến bộ vượt bậc của con trong năm học cuối cấp. Hãy giữ vững tinh thần ấy và cố gắng hết mình, cô tin con còn có thể làm được nhiều điều hơn thế nữa.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-thanh-phong" data-member-name="Thanh Phong">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Thanh Phong</span></div>
-            <p>Thanh Phong – chàng trai vui vẻ và lạc quan nhất lớp. Cô hay mắng yêu con, có lẽ vì cô biết con hiểu tình cảm của cô và sẽ chẳng giận cô đâu, đúng không? Hãy luôn giữ nụ cười và nguồn năng lượng tích cực ấy con nhé.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-an-thiem" data-member-name="An Thiêm">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">An Thiêm</span></div>
-            <p>An Thiêm – chàng trai hiền lành, tình cảm và dễ mến, luôn được bạn bè và thầy cô yêu quý. Cô mong con sẽ mãi giữ được sự chân thành và ấm áp ấy, dù mai này cuộc sống có nhiều đổi thay.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-minh-nhat" data-member-name="Minh Nhật">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Minh Nhật</span></div>
-            <p>Minh Nhật – chàng trai ngày càng điềm đạm, chín chắn, sống tình cảm và lễ phép. Nhìn thấy sự trưởng thành của con qua từng ngày, cô thực sự cảm thấy vui và tự hào.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-nguyen-gia-huy" data-member-name="Nguyễn Gia Huy">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Nguyễn Gia Huy</span></div>
-            <p>Nguyễn Gia Huy – chàng trai hiền lành, dễ mến, sống tình cảm và chan hòa với mọi người. Hãy luôn giữ gìn sự tử tế và trái tim ấm áp của mình, con nhé!</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-ngo-manh" data-member-name="Ngô Mạnh">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Ngô Mạnh</span></div>
-            <p>Ngô Mạnh – chàng trai ngày càng trưởng thành, ga lăng và lịch thiệp. Cô rất vui khi được chứng kiến những thay đổi tốt đẹp của con trong những năm tháng dưới mái trường NBK.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <div class="member-block reveal-item" id="member-tung-lam" data-member-name="Tùng Lâm">
-            <div class="member-badge">★ Lời cô nhắn riêng cho <span class="badge-target-name">Tùng Lâm</span></div>
-            <p>Tùng Lâm – chàng trai đẹp trai, hiền lành và đặc biệt có ngày sinh trùng với ngày sinh của cô. Cô sẽ nhớ mãi những lần cô phát đề Hóa là con lại tìm cách trốn cô, nhưng có bao giờ trốn được đâu, con nhỉ? Sau này, khi nhớ về những năm tháng học trò, chắc hẳn cô trò mình sẽ lại mỉm cười vì những kỷ niệm ấy.</p>
-            <div class="member-footer">
-              <button class="share-link-btn" type="button">🔗 Chép link gửi bạn</button>
-              <button class="story-card-btn" type="button">✦ Lưu lời cô nhắn mình</button>
-            </div>
-          </div>
-
-          <p class="reveal-item">Các chàng trai của lớp mình tuy có đôi chút nghịch ngợm nhưng lại rất ga lăng, tình cảm và biết quan tâm đến các bạn gái. Cô nghĩ năm cô con gái của lớp mình thật may mắn khi có những người bạn trai đáng yêu như thế. Và cô cũng thật may mắn khi có cả mười chín đứa con với mười chín màu sắc riêng, cùng nhau tạo nên một tập thể 12A thật đặc biệt trong cô.</p>
-
-          <p class="section-call reveal-item">Các con yêu thương!</p>
-
-          <p class="reveal-item">Chỉ còn vài tháng nữa thôi, các con sẽ bước vào kỳ thi tốt nghiệp THPT và chính thức khép lại hành trình 12 năm đèn sách. Cô hy vọng vào thời điểm này năm sau, các con đã trở thành những tân sinh viên đầy tự tin, đang từng bước thực hiện ước mơ của mình.</p>
-
-          <p class="reveal-item">Cô biết đây là một trong những giai đoạn học tập vất vả nhất của các con. Những ngày đi học từ sáng đến chiều, rồi lại vội vàng đến lớp học thêm, tối muộn trở về nhà vẫn tiếp tục ôn luyện cho những kỳ thi… Có những bữa ăn vội, những giấc ngủ cũng vội, có cả những lúc mệt mỏi và áp lực mà không biết chia sẻ cùng ai.</p>
-
-          <p class="reveal-item">Thương các con lắm chứ!</p>
-
-          <p class="reveal-item">Nhưng các con hãy nhớ rằng:</p>
-
-          <blockquote class="reveal-item">
-            “Lửa thử vàng,<br />
-            Gian nan thử sức.”
-          </blockquote>
-
-          <p class="reveal-item">Cô tin rằng khi vượt qua những khó khăn và thử thách hôm nay, các con sẽ trở nên mạnh mẽ, bản lĩnh và trưởng thành hơn. Mỗi ngày nỗ lực, mỗi lần vượt qua sự mệt mỏi, mỗi lần chiến thắng sự trì hoãn của bản thân đều là một bước tiến đưa các con đến gần hơn với ước mơ của mình.</p>
-
-          <p class="reveal-item">Các con đang ở tuổi 17, tuổi 18 – những năm tháng thanh xuân đẹp đẽ nhất của cuộc đời. Hãy dám sống, dám ước mơ, dám khát vọng và dám nỗ lực hết mình vì những điều các con mong muốn. Hãy học tập bằng tất cả sự quyết tâm và nhiệt huyết của tuổi trẻ, để một ngày nào đó khi ngoảnh nhìn lại, các con có thể mỉm cười tự hào vì mình đã không sống hoài, sống phí những năm tháng đẹp nhất ấy.</p>
-
-          <p class="reveal-item">Cô mong mười chín đứa con của cô sẽ luôn vững vàng trước những khó khăn, bản lĩnh trước những thử thách và kiên định với con đường mình đã lựa chọn. Cô chúc các con đạt được những ước mơ của mình, nhưng hơn cả sự thành công, cô mong các con sẽ trở thành những người sống có trách nhiệm, có lòng nhân ái, biết yêu thương và biết trân trọng những điều tốt đẹp trong cuộc sống.</p>
-
-          <p class="reveal-item">Hãy yêu cuộc sống, yêu bản thân, yêu thương gia đình, bạn bè và những người xung quanh. Hãy sống chân thành, tử tế và thật hạnh phúc, các con yêu nhé!</p>
-
-          <p class="reveal-item">Mai này, khi mỗi người đã có một con đường riêng, có thể chúng ta sẽ không còn được gặp nhau thường xuyên, không còn những buổi học, những giờ sinh hoạt hay những lần cô nhắc nhở các con nữa. Nhưng cô hy vọng rằng, ở một góc nhỏ nào đó trong trái tim mình, các con vẫn luôn dành một chỗ cho tập thể 12A và cho cô giáo chủ nhiệm của các con.</p>
-
-          <p class="reveal-item">Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy.</p>
-
-          <p class="reveal-item">Hãy cứ tự tin bước về phía trước, các con nhé! Dù mai này các con là ai, ở nơi đâu, cô vẫn luôn dõi theo, tin tưởng và mong những điều tốt đẹp nhất sẽ đến với các con.</p>
-
-          <div class="divider-ornament" aria-hidden="true">✦ ★ ✦</div>
-
-          <div class="signature-wrap">
-            <svg class="paper-sticker-bottom" width="66" height="48" viewBox="0 0 80 60" fill="none" aria-hidden="true">
-              <path d="M12 48C26 42 44 30 62 16" stroke="#8a6c44" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="32" cy="36" rx="9" ry="4" transform="rotate(-24 32 36)" fill="#a8a16b"/>
-              <ellipse cx="46" cy="35" rx="8" ry="3.8" transform="rotate(20 46 35)" fill="#a8a16b"/>
-              <circle cx="62" cy="16" r="5" fill="#c96f5b"/>
-              <circle cx="57" cy="20" r="3.8" fill="#df937f"/>
-              <circle cx="65" cy="21" r="3.8" fill="#df937f"/>
-              <circle cx="62" cy="18" r="2.1" fill="#f5d57a"/>
-            </svg>
-
-            <div class="signature">
-              Cô Hiền của các con
-              <span class="signature-sub">Yêu thương các con rất nhiều!</span>
-            </div>
-          </div>
-
-          <div class="keepsake-bar">
-            <button class="keepsake-btn" id="keepsake-heart-btn" type="button">
-              <span id="keepsake-heart-icon">♡</span>
-              <span id="keepsake-heart-label">Lưu giữ trong ký ức</span>
-            </button>
-            <button class="keepsake-btn" id="class-story-btn" type="button">
-              <span>✦</span>
-              <span>Lưu thẻ kỷ niệm chung 12A</span>
-            </button>
-          </div>
         </div>
       </article>
 
@@ -3148,6 +3197,10 @@
 
         <div class="dock-menu-divider" aria-hidden="true"></div>
 
+        <button class="dock-menu-item" id="dock-relock-btn" type="button" role="menuitem">
+          <span>🔒</span>
+          <span>Khóa lại lá thư</span>
+        </button>
         <button class="dock-menu-item" id="dock-fold-btn" type="button" role="menuitem">
           <span>✉</span>
           <span>Gấp lại phong bì</span>
@@ -3429,7 +3482,15 @@
       const dockDirectoryBtn = document.getElementById("dock-directory-btn");
       const dockFinderBtn = document.getElementById("dock-finder-btn");
       const dockAppearanceBtn = document.getElementById("dock-appearance-btn");
+      const dockRelockBtn = document.getElementById("dock-relock-btn");
       const dockFoldBtn = document.getElementById("dock-fold-btn");
+      const letterLockStage = document.getElementById("letter-lock-stage");
+      const letterRealBody = document.getElementById("letter-real-body");
+      const lockOverlayCard = document.getElementById("lock-overlay-card");
+      const lockForm = document.getElementById("lock-form");
+      const lockPasswordInput = document.getElementById("lock-password-input");
+      const lockEyeBtn = document.getElementById("lock-eye-btn");
+      const lockErrorMsg = document.getElementById("lock-error-msg");
       const headerFinderBtn = document.getElementById("header-finder-btn");
 
       const appearanceModal = document.getElementById("appearance-modal");
@@ -3448,10 +3509,10 @@
       const spotlightNextBtn = document.getElementById("spotlight-next-btn");
       const spotlightCloseBtn = document.getElementById("spotlight-close-btn");
 
-      const keepsakeHeartBtn = document.getElementById("keepsake-heart-btn");
-      const keepsakeHeartIcon = document.getElementById("keepsake-heart-icon");
-      const keepsakeHeartLabel = document.getElementById("keepsake-heart-label");
-      const classStoryBtn = document.getElementById("class-story-btn");
+      let keepsakeHeartBtn = null;
+      let keepsakeHeartIcon = null;
+      let keepsakeHeartLabel = null;
+      let classStoryBtn = null;
 
       const finderModal = document.getElementById("finder-modal");
       const finderCloseBtn = document.getElementById("finder-close-btn");
@@ -4683,18 +4744,24 @@
 
             letterScreen.classList.remove("is-folding");
             letterScreen.classList.add("visible");
-            dockMenuWrap.classList.add("visible");
-            readingProgressTrack.classList.add("visible");
+            if (isLetterUnlocked) {
+              dockMenuWrap.classList.add("visible");
+              readingProgressTrack.classList.add("visible");
+            }
             window.scrollTo(0, 0);
             updateReadingProgress();
 
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 letterScreen.classList.add("show-anim");
-                setupScrollReveal();
+                if (isLetterUnlocked) {
+                  setupScrollReveal();
+                } else if (lockPasswordInput) {
+                  setTimeout(() => lockPasswordInput.focus(), 380);
+                }
                 isAnimating = false;
 
-                if (pendingDeepLinkMember) {
+                if (isLetterUnlocked && pendingDeepLinkMember) {
                   const target = pendingDeepLinkMember;
                   pendingDeepLinkMember = null;
                   setTimeout(() => {
@@ -4859,10 +4926,10 @@
         ...boysList.map((b) => ({ name: b.name, blockId: b.id, slug: slugifyName(b.name), isGirl: false }))
       ];
 
-      // Lưu text nguyên bản của đoạn 5 cô gái để tô sáng riêng từng tên
-      const girlsBlockEl = document.getElementById("member-5-co-gai");
-      const girlsParagraphEl = girlsBlockEl ? girlsBlockEl.querySelector("p") : null;
-      const girlsOriginalText = girlsParagraphEl ? girlsParagraphEl.textContent : "";
+      // Lưu text nguyên bản của đoạn 5 cô gái sau khi mở khóa
+      let girlsBlockEl = null;
+      let girlsParagraphEl = null;
+      let girlsOriginalText = "";
 
       let activeMemberIndex = -1;
 
@@ -4994,25 +5061,274 @@
         } catch (_) {}
       })();
 
-      // Nút Lưu vào ký ức dưới chữ ký cô
+      /* ===== HỆ THỐNG MÃ HÓA & MỞ KHÓA LÁ THƯ BẰNG MẬT KHẨU ===== */
+      const LOCK_SALT = "12A-K31-NBK-2026";
+      const LOCK_VERIFY_HASH = "ddd2a70882d8481b1f3cc4a8506183b8955e30e51515f25f3f9a1cd0957e640c";
+      const ENCRYPTED_LETTER_B64 = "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";
+      const ENCRYPTED_QUOTE_B64 = "FYMDJpoiIyGQAudHiPyEtGjy45hQpX8u5XjVwhmzICQFRoVHh9QIjkqjdiNWjbmCq+m47g+iAgDSTHrl//ol55wzHTl8z8pWvV1prmXyODVto9BANIkBcIX+MyDJy3CBXZBWn1/75gP6LNYYrQ/yCIacTcWdWof2X+6ZzidTKrpE7oa+OZr361sBlR1D8SQt2nWyBGs8iZcy+7YLdtMYJ4ojefF+YKE2hUQFojx1kLiJDioJAkCDV37Z6o3K0bAYcOgE9NpeGuukPUAyRdbml/yz05oRZz5KQ6Yaaxl8lnS1Gle3diJphCWakasbqSxNiHnzz2cskpwebvaP/Mf5yDcVMm+bAlyqYkKbwdujpN6ohanf8ukTw8QvNrV9SMU/Bg8bmIa2iuc88G6SOjFNK/KfRKFXsSSxsLE83Y+WCBLvdmvtIvI62PZt6LrmTscuntNB75+45wXuMAA3I+kHVw07W+Uh5uScE4v3viL/XJP7GFnt9Qso3DpbQhIF7za3p8k=";
+      let isLetterUnlocked = false;
+      let decryptedClassQuote = "";
       let isKept = safeStorageGet("luubut12a_kept", "0") === "1";
+
+      function sha256Pure(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [
+          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+          0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+        ];
+        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+        const l = bytes.length;
+        const bitLen = l * 8;
+        const paddedLen = Math.ceil((l + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[l] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+        const W = new Uint32Array(64);
+        for (let i = 0; i < paddedLen; i += 64) {
+          for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+          for (let t = 16; t < 64; t++) {
+            const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+            const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+            W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let t = 0; t < 64; t++) {
+            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        const out = new Uint8Array(32);
+        const ov = new DataView(out.buffer);
+        for (let i = 0; i < 8; i++) ov.setUint32(i * 4, H[i], false);
+        return out;
+      }
+
+      function bytesToHexStr(bytes) {
+        return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function decryptPayload(b64, keyStr, salt) {
+        const bin = atob(b64);
+        const enc = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) enc[i] = bin.charCodeAt(i);
+        const out = new Uint8Array(enc.length);
+        let blockIndex = 0;
+        for (let offset = 0; offset < enc.length; offset += 32) {
+          const ks = sha256Pure(salt + ":" + keyStr + ":" + blockIndex);
+          for (let j = 0; j < 32 && offset + j < enc.length; j++) {
+            out[offset + j] = enc[offset + j] ^ ks[j];
+          }
+          blockIndex++;
+        }
+        return new TextDecoder().decode(out);
+      }
+
       function renderKeepsakeBtn() {
+        if (!keepsakeHeartBtn) return;
         keepsakeHeartBtn.classList.toggle("is-kept", isKept);
         keepsakeHeartIcon.textContent = isKept ? "♥" : "♡";
         keepsakeHeartLabel.textContent = isKept ? "Đã lưu trong ký ức 12A" : "Lưu giữ trong ký ức";
       }
-      renderKeepsakeBtn();
-      keepsakeHeartBtn.addEventListener("click", (e) => {
-        isKept = !isKept;
-        safeStorageSet("luubut12a_kept", isKept ? "1" : "0");
+
+      function bindUnlockedLetterEvents() {
+        girlsBlockEl = document.getElementById("member-5-co-gai");
+        girlsParagraphEl = girlsBlockEl ? girlsBlockEl.querySelector("p") : null;
+        girlsOriginalText = girlsParagraphEl ? girlsParagraphEl.textContent : "";
+
+        keepsakeHeartBtn = document.getElementById("keepsake-heart-btn");
+        keepsakeHeartIcon = document.getElementById("keepsake-heart-icon");
+        keepsakeHeartLabel = document.getElementById("keepsake-heart-label");
+        classStoryBtn = document.getElementById("class-story-btn");
+
         renderKeepsakeBtn();
-        if (isKept) {
-          const rect = keepsakeHeartBtn.getBoundingClientRect();
-          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 14, 72);
-          playSealChime();
-          showToast("Đã lưu lá thư này vào ký ức 12A ♥");
+        if (keepsakeHeartBtn) {
+          keepsakeHeartBtn.addEventListener("click", () => {
+            isKept = !isKept;
+            safeStorageSet("luubut12a_kept", isKept ? "1" : "0");
+            renderKeepsakeBtn();
+            if (isKept) {
+              const rect = keepsakeHeartBtn.getBoundingClientRect();
+              spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 14, 72);
+              playSealChime();
+              showToast("Đã lưu lá thư này vào ký ức 12A ♥");
+            }
+          });
         }
-      });
+
+        if (classStoryBtn) {
+          classStoryBtn.addEventListener("click", () => {
+            openStoryFor("19 người con 12A", decryptedClassQuote, false);
+          });
+        }
+
+        document.querySelectorAll("#letter-real-body .member-block").forEach((block) => {
+          const storyBtn = block.querySelector(".story-card-btn");
+          if (storyBtn) {
+            storyBtn.addEventListener("click", () => {
+              const displayName = block.dataset.activeName || block.dataset.memberName;
+              const isGirls = block.dataset.isGirls === "true";
+              const text = isGirls ? girlsOriginalText.trim() : (block.querySelector("p") ? block.querySelector("p").textContent.trim() : "");
+              openStoryFor(displayName, text, isGirls);
+            });
+          }
+
+          const linkBtn = block.querySelector(".share-link-btn");
+          if (linkBtn) {
+            linkBtn.addEventListener("click", () => {
+              const displayName = block.dataset.activeName || block.dataset.memberName;
+              const slug = slugifyName(displayName);
+              try {
+                const url = new URL(window.location.href);
+                url.searchParams.set("ten", slug);
+                copyTextToClipboard(url.toString(), `Đã chép link lá thư gửi riêng cho ${displayName} ✓`);
+              } catch (_) {
+                showToast("Hãy đăng trang lên web (GitHub Pages) để chia sẻ link riêng.");
+              }
+            });
+          }
+        });
+      }
+
+      function unlockLetterWithKey(normalizedKey, isRestored) {
+        const plainBody = decryptPayload(ENCRYPTED_LETTER_B64, normalizedKey, LOCK_SALT);
+        decryptedClassQuote = decryptPayload(ENCRYPTED_QUOTE_B64, normalizedKey, LOCK_SALT + ":Q");
+
+        isLetterUnlocked = true;
+        try { sessionStorage.setItem("luubut12a_key", normalizedKey); } catch (_) {}
+
+        letterRealBody.innerHTML = plainBody;
+        letterRealBody.hidden = false;
+        bindUnlockedLetterEvents();
+        headerFinderBtn.classList.remove("is-locked-hidden");
+
+        if (isRestored) {
+          letterLockStage.style.display = "none";
+          if (letterScreen.classList.contains("visible")) {
+            dockMenuWrap.classList.add("visible");
+            readingProgressTrack.classList.add("visible");
+            setupScrollReveal();
+          }
+          return;
+        }
+
+        // Hiệu ứng mở khóa mượt mà: thẻ khóa tan biến & lá thư dần rõ nét
+        const cardRect = lockOverlayCard.getBoundingClientRect();
+        spawnSparkles(cardRect.left + cardRect.width / 2, cardRect.top + cardRect.height / 2, 22, 105);
+        playSealChime();
+        playButterflyShimmer();
+
+        letterLockStage.classList.add("is-unlocking");
+        letterRealBody.classList.add("just-unlocked");
+
+        setTimeout(() => {
+          letterLockStage.style.display = "none";
+          letterLockStage.classList.remove("is-unlocking");
+          dockMenuWrap.classList.add("visible");
+          readingProgressTrack.classList.add("visible");
+          updateReadingProgress();
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              letterRealBody.classList.remove("just-unlocked");
+              setupScrollReveal();
+              showToast("Đã mở khóa lá thư 12A ✦");
+
+              if (pendingDeepLinkMember) {
+                const target = pendingDeepLinkMember;
+                pendingDeepLinkMember = null;
+                setTimeout(() => {
+                  highlightMember(target.blockId, target.name, false);
+                }, 480);
+              }
+            });
+          });
+        }, prefersReducedMotion ? 50 : 340);
+      }
+
+      function relockLetter() {
+        isLetterUnlocked = false;
+        decryptedClassQuote = "";
+        try { sessionStorage.removeItem("luubut12a_key"); } catch (_) {}
+        setDockMenuOpen(false);
+        clearMemberHighlight(true);
+        dockMenuWrap.classList.remove("visible");
+        readingProgressTrack.classList.remove("visible");
+        headerFinderBtn.classList.add("is-locked-hidden");
+        letterRealBody.hidden = true;
+        letterRealBody.innerHTML = "";
+        letterLockStage.style.display = "";
+        lockPasswordInput.value = "";
+        lockErrorMsg.textContent = "";
+        window.scrollTo(0, 0);
+        showToast("Đã khóa lại nội dung lá thư 🔒");
+        setTimeout(() => lockPasswordInput.focus(), 200);
+      }
+
+      if (dockRelockBtn) {
+        dockRelockBtn.addEventListener("click", relockLetter);
+      }
+
+      if (lockEyeBtn && lockPasswordInput) {
+        lockEyeBtn.addEventListener("click", () => {
+          const isPwd = lockPasswordInput.type === "password";
+          lockPasswordInput.type = isPwd ? "text" : "password";
+          lockEyeBtn.textContent = isPwd ? "🙈" : "👁";
+          lockPasswordInput.focus();
+        });
+      }
+
+      if (lockForm) {
+        lockForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const candidate = (lockPasswordInput.value || "").trim().toLowerCase();
+          const hash = bytesToHexStr(sha256Pure("VERIFY:" + LOCK_SALT + ":" + candidate));
+          if (hash === LOCK_VERIFY_HASH) {
+            lockErrorMsg.textContent = "";
+            unlockLetterWithKey(candidate, false);
+          } else {
+            lockErrorMsg.textContent = "Mật khẩu chưa đúng rồi, thử lại nhé!";
+            lockOverlayCard.classList.remove("is-shaking");
+            void lockOverlayCard.offsetWidth;
+            lockOverlayCard.classList.add("is-shaking");
+            lockPasswordInput.select();
+          }
+        });
+      }
+
+      // Nếu trong cùng phiên trình duyệt đã nhập đúng mật khẩu thì giữ mở khóa
+      (function restoreSessionUnlock() {
+        try {
+          const savedKey = sessionStorage.getItem("luubut12a_key");
+          if (!savedKey) return;
+          const hash = bytesToHexStr(sha256Pure("VERIFY:" + LOCK_SALT + ":" + savedKey));
+          if (hash === LOCK_VERIFY_HASH) {
+            unlockLetterWithKey(savedKey, true);
+          }
+        } catch (_) {}
+      })();
 
       /* ===== QUẢN LÝ POPUP & FOCUS ===== */
       let lastTriggerEl = null;
@@ -5567,39 +5883,7 @@
         });
       });
 
-      document.querySelectorAll(".member-block").forEach((block) => {
-        const storyBtn = block.querySelector(".story-card-btn");
-        if (storyBtn) {
-          storyBtn.addEventListener("click", () => {
-            const displayName = block.dataset.activeName || block.dataset.memberName;
-            const isGirls = block.dataset.isGirls === "true";
-            const text = isGirls ? girlsOriginalText.trim() : (block.querySelector("p") ? block.querySelector("p").textContent.trim() : "");
-            openStoryFor(displayName, text, isGirls);
-          });
-        }
-
-        const linkBtn = block.querySelector(".share-link-btn");
-        if (linkBtn) {
-          linkBtn.addEventListener("click", () => {
-            const displayName = block.dataset.activeName || block.dataset.memberName;
-            const slug = slugifyName(displayName);
-            try {
-              const url = new URL(window.location.href);
-              url.searchParams.set("ten", slug);
-              copyTextToClipboard(url.toString(), `Đã chép link lá thư gửi riêng cho ${displayName} ✓`);
-            } catch (_) {
-              showToast("Hãy đăng trang lên web (GitHub Pages) để chia sẻ link riêng.");
-            }
-          });
-        }
-      });
-
-      // Nút tạo Story Card kỷ niệm chung toàn lớp 12A
-      classStoryBtn.addEventListener("click", () => {
-        const classQuote =
-          "Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy. Hãy cứ tự tin bước về phía trước, các con nhé! Dù mai này các con là ai, ở nơi đâu, cô vẫn luôn dõi theo, tin tưởng và mong những điều tốt đẹp nhất sẽ đến với các con.";
-        openStoryFor("19 người con 12A", classQuote, false);
-      });
+      // (Các nút Story Card, Chép link và Lưu thẻ chung được gắn tự động sau khi mở khóa mật khẩu)
 
       shareStoryBtn.addEventListener("click", async () => {
         if (!currentStoryBlob) return;
